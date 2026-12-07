@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boletim PIB Muriaé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday and reverent: calm, airy, generous type for elderly readers
+   IDEA the folded Sunday bulletin, set like a fine printed program
+   PICTURE the cover: date beside a slide carousel of the week's notices on a wine field
+   COLOUR church identity: navy #152735 field, gold #d1ab70 accents, #e7e7e7 neutrals, white ground
+   TYPE Roboto Serif (28pt optical size) for titles + Source Sans 3 at 18px for reading
+   LAYOUT wine cover band full width; reading column with an aside on wide screens; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b151d);--ink:light-dark(#152735,#f1f3f5);--soft:light-dark(#4a5866,#b9c3cc);--wine:light-dark(#152735,#0f1e2a);--wine-ink:light-dark(#152735,#d1ab70);--gold:#d1ab70;--panel:light-dark(#f4f4f4,#172633);--line:light-dark(#e7e7e7,#2a3a48);--ok:light-dark(#1f6b3a,#7fd19b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:500;font-variation-settings:'opsz' 28;font-family:"Roboto Serif",Georgia,serif;font-weight:500;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+a{color:var(--wine-ink)}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+header.top{background:var(--wine);color:#fff}
+.bar{display:flex;align-items:center;gap:14px;padding-block:14px}
+.vmark{display:block;height:150px;width:auto;margin-top:44px;opacity:.9}
+@media(max-width:900px){.vmark{display:none}}
+.logo{height:64px;width:auto;flex:none}
+.brand{display:flex;align-items:center;gap:12px;font-family:"Roboto Serif",Georgia,serif;font-size:19px;font-weight:600;line-height:1.1}
+.brand small{display:block;font-family:"Source Sans 3",sans-serif;font-size:14px;font-weight:400;opacity:.85}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+nav.tabs a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:10px 16px;min-height:48px;display:flex;align-items:center;border-radius:999px;border:1px solid rgba(255,255,255,.28)}
+nav.tabs a[aria-current=page]{background:#fff;color:#152735;border-color:#fff}
+nav.tabs a.edit{margin-left:auto;border-style:dashed}
+.cover{background:var(--wine);color:#fff;border-top:1px solid rgba(255,255,255,.15)}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;padding-block:clamp(28px,5vw,60px)}
+.date{font-family:"Roboto Serif",Georgia,serif;font-size:clamp(24px,2.8vw,34px);line-height:1.15}
+.date span{display:block;font-family:"Source Sans 3",sans-serif;font-size:17px;letter-spacing:.02em;opacity:.85;margin-bottom:8px}
+.date .rule{width:64px;height:2px;background:var(--gold);margin:18px 0}
+.car{color:#fff}
+.carh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.carh b{font-family:"Roboto Serif",Georgia,serif;font-size:26px;color:#fff}
+.carh span{font-size:15px;color:#e3c897;white-space:nowrap}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;gap:20px;align-items:stretch;border-radius:22px}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden;background-size:cover;background-position:center;min-height:380px;display:flex;align-items:flex-end;padding:clamp(14px,3vw,26px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.glass{background:rgba(255,255,255,.80);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border:1px solid rgba(255,255,255,.7);border-radius:16px;padding:18px 20px;max-height:330px;overflow-y:auto;width:100%;color:#152735}
+.slide h2{font-size:clamp(26px,3vw,34px);margin-bottom:8px;color:#152735}
+.slide .prose p{font-size:17px;margin-bottom:10px}
+.carc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.cbtn{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.14);color:#fff;font-size:30px;line-height:1;cursor:pointer;flex:none}
+.dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.dot{width:32px;height:32px;border:0;background:transparent;cursor:pointer;position:relative;padding:0}
+.dot::after{content:"";position:absolute;inset:11px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dot[aria-current=true]::after{background:#fff;inset:9px}
+.ptl{border-left:1px solid rgba(209,171,112,.6);padding-left:clamp(18px,3vw,40px);align-self:center}
+.ptl span{display:block;color:#e3c897;font-weight:700;font-size:16px;margin-bottom:8px}
+.ptl h1{font-size:clamp(36px,5vw,64px);line-height:1.04}
+.ptl p{margin:14px 0 0;font-size:18px;opacity:.92}
+main .wrap{padding-block:clamp(28px,4vw,56px)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:start}
+.eyebrow{color:var(--wine-ink);font-weight:700;font-size:16px;margin-bottom:6px}
+.sec h2{font-size:clamp(32px,4vw,46px);margin-bottom:6px}
+.meta{color:var(--soft);margin:0 0 22px}
+.prose p{margin:0 0 16px;max-width:68ch}
+.bul{margin:0 0 18px;padding-left:1.3em;max-width:68ch}
+.bul li{margin:0 0 8px}
+.bul li::marker{color:var(--gold)}
+.prose h3{font-size:28px;color:var(--wine-ink);margin:30px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:20px}
+.card h3{font-size:26px;margin-bottom:8px}
+.card p{margin:0 0 10px}
+.notice h4{margin:0 0 4px;font-size:17px;color:var(--wine-ink)}
+.notice+.notice{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 22px;border-radius:12px;border:1.5px solid var(--wine-ink);background:transparent;color:var(--wine-ink);font-weight:700;cursor:pointer;text-decoration:none}
+.btn.solid{background:var(--wine);border-color:var(--wine);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.strip{display:flex;overflow-x:auto;border-bottom:1px solid var(--line);margin:8px 0 26px;scrollbar-width:thin}
+.strip button{flex:none;min-width:118px;min-height:84px;padding:10px 14px 12px;text-align:left;background:transparent;border:0;border-bottom:4px solid transparent;cursor:pointer;line-height:1.15}
+.strip button b{display:block;font-family:"Roboto Serif",Georgia,serif;font-weight:400;font-size:36px;line-height:1}
+.strip button span{font-size:15px;color:var(--soft);white-space:nowrap}
+.strip button[aria-pressed=true]{border-bottom-color:var(--wine-ink);color:var(--wine-ink)}
+.strip button[aria-pressed=true] span{color:var(--wine-ink);font-weight:700}
+.dayhead{background-size:cover;background-position:center;color:#fff}
+.dayhead .wrap{padding-block:clamp(26px,4vw,48px)}
+.dayhead span{display:block;color:#e3c897;font-weight:700;font-size:16px}
+.dayhead h1{font-size:clamp(28px,4vw,46px);font-style:italic;font-weight:500}
+.plan{border-top:2px solid var(--line);border-bottom:2px solid var(--line);padding:12px 0;margin-bottom:22px;font-size:19px}
+.pr h4{margin:18px 0 4px;font-size:16px;color:var(--wine-ink);text-transform:none}
+.nav2{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 70px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:5;display:flex;align-items:center;gap:8px;min-height:56px;padding:0 20px;border-radius:999px;border:0;background:var(--wine);color:#fff;font-weight:700;font-size:17px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.18);padding:14px 0 6px}
+.sheeth{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheeth b{font-family:"Roboto Serif",Georgia,serif;font-size:26px}
+.dev{max-width:760px}
+.dev .ref{display:inline-block;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600;margin:6px 0 18px}
+.dev .txt{font-size:20px;line-height:1.7}
+.pray{list-style:none;padding:0;margin:0}
+.pray li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)}
+.pray li::before{content:"";position:absolute;left:6px;top:20px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.ag ol{list-style:none;padding:0;margin:0}
+.ag li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.ag li time{font-family:"Roboto Serif",Georgia,serif;font-size:22px;font-weight:700;line-height:1;color:var(--wine-ink);white-space:nowrap}
+.ag li small{display:block;color:var(--soft);font-size:16px}
+.ag li.now{background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:10px;padding-inline:10px}
+.fixed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.lines div{margin:0}
+.lines .sub{font-weight:700;margin-top:10px}
+.pix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.key{font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:.01em;overflow-wrap:anywhere;margin:8px 0 16px}
+.copied{color:var(--ok);font-weight:700;margin-left:10px}
+.search{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 24px}
+.search input{flex:1 1 260px;min-height:56px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 18px;font-size:19px}
+.res{border-top:1px solid var(--line);padding:16px 0}
+.res button{all:unset;cursor:pointer;display:block}
+.res h3{font-size:26px;color:var(--wine-ink)}
+.res p{margin:4px 0 0;color:var(--soft)}
+mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;padding:0 2px;border-radius:3px}
+.foot{text-wrap:balance;border-top:1px solid var(--line);text-align:center;color:var(--soft);padding:28px 16px 40px;font-family:"Roboto Serif",Georgia,serif;font-size:19px;font-style:italic}
+.foot small{display:block;font-family:"Source Sans 3",sans-serif;font-size:15px;margin-top:8px}
+.ed{display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;align-items:start}
+.list button{display:block;width:100%;text-align:left;min-height:60px;padding:10px 14px;margin-bottom:8px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+.list button[aria-pressed=true]{border-color:var(--wine-ink);background:var(--panel)}
+.list small{display:block;color:var(--soft);font-size:15px}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.pill.pub{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.pill.dr{background:color-mix(in srgb,var(--gold) 25%,transparent);color:var(--ink)}
+.form details{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;background:var(--panel)}
+.form summary{cursor:pointer;padding:16px 20px;font-family:"Roboto Serif",Georgia,serif;font-size:26px;font-weight:600;min-height:56px}
+.form summary small{font-family:"Source Sans 3",sans-serif;font-size:15px;color:var(--soft);font-weight:400;margin-left:8px}
+.fb{padding:0 20px 20px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+.fb input,.fb textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:12px 14px;font-size:17px}
+.fb input{min-height:50px}
+.fb textarea{min-height:120px;line-height:1.55;resize:vertical}
+.rte{min-height:340px;max-height:70vh;overflow-y:auto;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:12px 16px;font-size:17px;line-height:1.6;outline:none}
+.rte.sm{min-height:150px}
+.rte:focus{border-color:var(--wine-ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent)}
+.rte p{margin:0 0 12px}
+.rte h3{font-size:24px;margin:16px 0 8px}
+.rte ul{margin:0 0 12px;padding-left:1.3em}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 6px}
+.tb button{min-width:48px;min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;cursor:pointer}
+.tb button:hover{border-color:var(--wine-ink)}
+.fb textarea.big{min-height:340px}
+.hint{font-size:15px;color:var(--soft);margin:4px 0 0}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 16px}
+.imgrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0;border-top:1px solid var(--line)}
+.imgrow .th{width:96px;height:64px;border-radius:10px;background-size:cover;background-position:center;flex:none;border:1px solid var(--line)}
+.imgrow b{flex:1 1 180px}
+.imgrow input[type=file]{font-size:15px;max-width:100%}
+.bx{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--bg)}
+.bxh{display:flex;gap:8px;margin-bottom:8px}
+.bxh input{flex:1}
+.bx textarea{min-height:90px}
+.daybox{border-top:1px solid var(--line);margin-top:18px;padding-top:4px}
+.daybox h4{margin:14px 0 0;font-size:19px;color:var(--wine-ink)}
+.actions{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:14px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center;z-index:2}
+.status{color:var(--soft);font-size:16px}
+.proto{font-size:15px;color:var(--soft);margin:0 0 18px}
+.fs{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 16px;border-radius:999px;border:1.5px solid #d1ab70;background:transparent;color:#fff;font-weight:700;cursor:pointer}
+.fs b{font-family:"Roboto Serif",Georgia,serif;font-size:26px;line-height:1}
+.fs[aria-pressed=true]{background:#fff;color:#152735}
+html.big #app,html.big .foot{zoom:1.25}
+@media(max-width:600px){.fs span{display:none}}
+@media(max-width:900px){.grid,.ed{grid-template-columns:minmax(0,1fr)}.cover .wrap{grid-template-columns:minmax(0,1fr);gap:22px}}
+@media(max-width:600px){body{font-size:18px}.ptl{border-left:0;padding-left:0;border-top:1px solid rgba(209,171,112,.6);padding-top:18px}.brand{font-size:20px}}
+@media(prefers-reduced-motion:no-preference){.view{animation:in .35s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+[style*="Roboto"],.brand,.date,.ptl h1,.carh b,.strip b,.ag time,.foot,.sheeth b,.fs b,.form summary,.dayhead h1{font-variation-settings:'opsz' 28}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <img class="logo" src="data:image/png;base64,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" alt="Primeira Igreja Batista de Muriaé" width="99" height="64">
+      <div class="brand"><small>Boletim semanal</small></div>
+      <button class="fs" id="fs" aria-pressed="false" title="Aumentar o tamanho da letra"><b>A+</b><span>Letra maior</span></button>
+    </div>
+    <nav class="tabs" id="tabs" aria-label="Seções">
+      <a href="#boletim">Boletim</a><a href="#devocional">Devocional</a><a href="#ebd">EBD</a><a href="#agenda">Agenda</a><a href="#igreja">A igreja</a><a href="#contribuir">Contribuir</a><a href="#arquivo">Semanas anteriores</a>
+    </nav>
+  </div>
+</header>
+<div id="app"></div>
+<footer class="foot">“Bendito seja o Deus e Pai de nosso Senhor Jesus Cristo, que nos abençoou com todas as bênçãos espirituais nas regiões celestiais em Cristo;”<small>Efésios 1.3 · youtube.com/@pibdemuriae · Instagram @pibdemuriae</small></footer>
+<script>
+{
+const KEY='pib-boletim-apresentacao-v1';
+const SEED={
+fixed:[
+{t:'Nossos cultos',l:'Domingos:\n08h30 – EBD\n09h45 – Celebração do Culto\n19h00 – Celebração do Culto\nQuartas-feiras:\n19h00 – Desperta Débora e Homens de Coragem\n19h30 – Celebração do Culto\n19h30 – Embaixadores do Rei e Mensageiras do Rei'},
+{t:'Congregações',l:'Ervália:\nPr. Tiago Rodrigues\nAv. Progresso, 205 - Ervália/MG\nBoa Família:\nPr. Emerson Chaves\nRua Marciano Ferreira, 117, Boa Família, Muriaé/MG'},
+{t:'Pastores',l:'Áquila Cabral\nEmerson Chaves\nSilvano Cabral'},
+{t:'Expediente',l:'Secretaria:\nSegunda a quinta: 08h às 18h\nSexta: 08h às 17h\nAtendimento pastoral:\nPr. Áquila Cabral (32) 99916-8692\nPr. Silvano Cabral (32) 99911-3331\nPr. Emerson Chaves (32) 98702-1625'},
+{t:'Parcerias',l:'Cristolândia Muriaé:\nAllex Melo\nRadical Sul:\nSimone dos Santos\nCongregação em Laranjal:\nPr. Maycon Sartori\nProjeto AMAR:\nSergipe: Pr. Alan Silva\nTribo Maxacali:\nMissionários Rodrigo e Luciana'}
+],
+pix:[{t:'Dízimos e ofertas',k:'19.480.896/0001-81',d:'Chave PIX (CNPJ) · Ag. 3118 · C/C 382 274-5'},{t:'Obras de ampliação do templo',k:'pibdemuriae@gmail.com',d:'Chave PIX (e-mail), só para as obras'}],
+eds:[{"id": "2026-12-06", "date": "2026-12-06", "status": "pub", "capa": "", "pt": "O poder do Rei sobre a tempestade", "pr": "Mateus 8.23-27", "pa": "Pr. Áquila Serra Cabral", "px": "Não há nada mais impressionante na natureza do que a força e a impetuosidade dos fenômenos naturais. Tempestades, terremotos, furacões e inundações são capazes de revelar a fragilidade humana diante de forças que não podemos controlar. Ao longo da história, muitos povos chegaram a atribuir personalidade e divindade a essas manifestações da natureza, como se houvesse um deus no mar, outro nos ventos e outro nos trovões.\n\nEntretanto, o relato de Mateus nos apresenta uma realidade muito diferente. Jesus e seus discípulos estavam atravessando o Mar da Galileia quando uma grande tempestade se levantou. As ondas cobriam o barco, e aqueles homens, alguns deles pescadores experientes, chegaram à conclusão de que morreriam. Enquanto isso, Jesus dormia.\n\nA cena nos ensina algo importante: seguir a Cristo não significa estar livre das tempestades da vida. Os discípulos obedeceram ao Senhor e entraram no barco, mas isso não os impediu de enfrentar uma situação desesperadora. Há momentos em que fazemos exatamente aquilo que devemos fazer e, ainda assim, somos surpreendidos por circunstâncias que fogem completamente ao nosso controle. Diante do perigo, os discípulos despertaram Jesus e clamaram: \"Salva-nos, Senhor! Vamos morrer\". Eles não pediram simplesmente que Jesus os ajudasse a remar ou a retirar a água do barco. Reconheceram que precisavam de um socorro que estava além de suas próprias capacidades. Sabiam que Jesus poderia fazer aquilo que eles não conseguiam.\n\nQuantas vezes, porém, tratamos a oração apenas como um recurso para conseguir forças e continuar fazendo aquilo que já estamos tentando realizar? Nem sempre reconhecemos nossa dependência do Senhor. Em determinadas circunstâncias, precisamos compreender que nossos recursos são insuficientes e que somente Deus pode nos socorrer.\n\nJesus, antes de repreender os ventos e o mar, repreendeu os discípulos: \"Por que temeis, homens de pequena fé?\". A tempestade era real, o perigo era evidente e as ondas eram grandes. A presença de Cristo deveria ser suficiente para que confiassem nele, mesmo quando não conseguiam compreender o que estava acontecendo. Aquele que havia demonstrado autoridade sobre enfermidades agora demonstrava autoridade sobre toda a criação. Os discípulos entendiam de pescaria, mas não eram senhores do mar. Conheciam o barco, mas não controlavam os ventos. Jesus, porém, era Senhor sobre todas as coisas.\n\nPor isso, a pergunta daqueles homens foi inevitável: \"Quem é este que até os ventos e o mar lhe obedecem?\". Eles passaram do medo da tempestade para o espanto diante de Cristo. Não estavam diante de mais um homem poderoso, mas daquele a quem toda a criação deve obediência.\n\nEssa verdade deve produzir em nós tanto consolo quanto temor. Consolo porque não existe tempestade que esteja fora do domínio de Cristo. Não há circunstância que possa surpreendê-lo, ameaça que possa vencê-lo ou situação que esteja além de seu poder. Como disse o salmista: \"Deus é nosso refúgio e fortaleza, socorro bem presente na angústia\" (Sl 46.1).\n\nMas também devemos temer o Senhor. O mesmo Cristo que tem autoridade sobre os ventos e o mar é aquele diante de quem todos compareceremos para prestar contas. Não devemos temer apenas as calamidades desta vida, mas, sobretudo, aquele que tem autoridade para julgar vivos e mortos. Como declarou o próprio Jesus: \"Temei aquele que, depois de matar, tem poder para lançar no inferno\" (Lc 12.5).\n\nPortanto, quando as tempestades chegarem, busque socorro em Cristo. Ore, confie e descanse naquele que governa todas as coisas. Não permita que o medo das circunstâncias seja maior do que o temor devido ao Senhor. Nossa segurança não está na ausência de tempestades, mas no poder daquele que está acima delas.\n\nQue conforto saber que Jesus está no barco conosco!", "av": "## Nova data para batismos e recepção de membros\nO culto de recepção de novos membros acontecerá no dia 20 de dezembro, às 9h da manhã, não mais no dia 27.\n\n## Últimos dias para recadastramento de membros\nEste é o último mês para recadastramento da membresia de nossa igreja. Se você é membro e não preencheu o formulário, procure a secretaria de nossa igreja ou os pastores Silvano, Emerson ou Ângelo.\n\n## Relatório das obras desta semana\nNesta semana, o serralheiro avançou nos trabalhos da galeria, concluindo a construção da escada de acesso e executando a estrutura do hall de entrada. A equipe da Sonavi também deu continuidade à instalação do forro na parte da frente do templo. Além disso, o vidraceiro finalizou a colocação dos vidros da janela lateral.\n\nAgradecemos a Deus por mais uma semana de avanços na obra e a todos os irmãos que têm contribuído com orações, ofertas e dedicação. Seguimos confiando que o Senhor continuará conduzindo cada etapa até a conclusão desse projeto.", "ag": "# Domingo, 9h45\n06/12 | 2 Coríntios 8 | O princípio da generosidade e fidelidade com o reino (parte 1)\n13/12 | 2 Coríntios 9 | O princípio da generosidade e fidelidade com o reino (parte 2)\n20/12 | 1 Coríntios 12.12-27 | Os privilégios de pertencer a uma igreja local\n27/12 | Hebreus 10.24-25 | O hábito de congregar regularmente\n# Domingo, 19h · Exposição de Mateus\n06/12 | Mateus 8.23-27 | O poder do Rei sobre a tempestade\n13/12 | Mateus 8.28-34 | O poder do Rei sobre o mundo espiritual\n20/12 | Mateus 9.1-8 | O poder do Rei para perdoar pecados\n27/12 | Mateus 9.9-13 | O Rei chama pecadores\n# Quarta, 19h30 · Exposição de 1 Samuel\n09/12 | 1 Samuel 29.1-11 | Quando Deus fecha uma porta\n16/12 | 1 Samuel 30.1-20 | Chorar diante de Deus e lutar em nome de Deus\n23/12 | 1 Samuel 30.21-31 | A vitória é de todos\n30/12 | 1 Samuel 31.1-14 | O triste fim de um líder", "lt": "", "la": "", "lx": "", "dv": [{"t": "Seguir não é fugir da tempestade", "r": "Mateus 8.23-24", "pl": "Ezequiel 46-48 | 2 João | 3 João", "x": "Os discípulos obedeceram a Jesus, entraram no barco e encontraram uma tempestade. Seguir Cristo não nos poupa de dificuldades; garante que ele está conosco nelas. Talvez você pense que algo deu errado porque a doença, a dívida ou o conflito chegou. Não necessariamente. Ele é fiel. Hoje, diante de um problema, em vez de perguntar \"onde errei?\", diga: \"Senhor, estou aqui porque te sigo; vem comigo nesta travessia\". Escolha uma dificuldade atual e entregue-a a ele logo cedo, em oração.", "ip": "Orar pelo fortalecimento espiritual e renovação das forças dos nossos Pastores e demais Líderes no exercício ministerial no próximo ano.\nOrar para que em 2027 cada membro tenha um relacionamento mais profundo com Deus através da oração e estudo da Palavra.", "ig": "Lauredino e Família (Diaconato)", "ci": "Colégio Ômega Muriaé e pela 2ª secretária da Convenção Batista Brasileira, Débora Xavier."}, {"t": "", "r": "Mateus 8.24", "pl": "", "x": "Enquanto as ondas cobriam o barco, Jesus dormia. Sua calma não era descuido; era o descanso de quem governa tudo. Seguir a Jesus é aprender a descansar nele. Nós perdemos o sono pensando no amanhã: contas, filhos, saúde, trabalho. Hoje, lembre-se de que o mesmo Jesus que dormiu na tempestade vela por você. À noite, escreva suas preocupações em um papel, ore por cada uma e diga: \"Senhor, tu cuidas; eu descanso\". Depois, deite-se em paz, confiando no cuidado dele.", "ip": "Orar para que as obras do inimigo sejam destruídas pelo poder de Deus e não impeçam o avanço do Reino.\nOrar por cobertura espiritual diante das lutas visíveis e invisíveis que enfrentamos.", "ig": "Paloma Abreu (Dir. Estatutária)", "ci": "IF Sudeste Campus Muriaé e pelo Vereador, Devail Gomes Corrêa."}, {"t": "", "r": "Mateus 8.25", "pl": "", "x": "Os discípulos eram pescadores experientes, mas, quando a experiência acabou, clamaram a Jesus. Seguir é isto: correr para ele, e não apenas pedir uma ajudinha ao que já planejamos. Hoje, pare diante de um problema que você não consegue resolver e ore com sinceridade: \"Salva-nos, Senhor\". Antes de reclamar, ligar para alguém ou tentar mais uma solução, ore primeiro. Reconhecer a própria incapacidade não é fraqueza; é sempre o começo da fé. Quem clama a Cristo nunca clama em vão.", "ip": "Orar por unidade e firmeza na fé dos membros da nossa Igreja.\nOrar para que possamos refletir o caráter de Cristo em nossas vidas, influenciando o ambiente ao nosso redor.", "ig": "Newton Abreu (Dir. Estatutária)", "ci": "Faculdade Santa Marcelina e pelo Prefeito, Dr. Marcos Guarino."}, {"t": "", "r": "Mateus 8.26; Salmo 112.7", "pl": "", "x": "Jesus perguntou: \"Por que temeis, homens de pequena fé?\" Seguir Jesus não é nunca sentir medo, mas levá-lo a ele. O medo cresce quando olhamos só para as ondas: notícias ruins, diagnósticos, desemprego. Hoje, identifique o seu maior medo e leia em voz alta o Salmo 112.7: o justo não teme más notícias, pois o coração está firme no Senhor. Troque uma reclamação do dia por uma oração de confiança. Fé pequena em um Jesus grande ainda é fé verdadeira.", "ip": "Orar por crescimento espiritual e vidas cheias da presença de Deus.\nOrar para que sejamos instrumentos da graça de Deus para alcançar os perdidos.", "ig": "Paulo Berizonzi (Dir. Estatutária)", "ci": "Colégio Batista Mineiro, Unidade BH Buritis, e pela 3ª secretária da Convenção Batista Brasileira, Jemima Caetité."}, {"t": "", "r": "Mateus 8.26", "pl": "", "x": "Os discípulos entendiam de pesca, mas não dominavam o mar. Jesus, porém, repreendeu o vento, e houve grande calmaria. Seguir é reconhecer quem conduz o barco. Há coisas que você não controla: o comportamento dos outros, a economia, o futuro. Tentar controlá-las só gera ansiedade e cansaço. Hoje, faça uma pequena lista do que depende de você e do que só depende de Deus. Faça a sua parte com responsabilidade e entregue o resto a ele. Ele cuida dos seus.", "ip": "Orar para que a esperança no amor de Deus nos sustente em tempos difíceis.\nOrar para que o Senhor fortaleça a nossa comunhão com Cristo a cada dia.", "ig": "Alda e Família (Diaconia)", "ci": "Centro Universitário Faminas e pelo Vice-Prefeito, Manoel Carvalho."}, {"t": "", "r": "Mateus 8.27", "pl": "", "x": "Os discípulos ficaram admirados: \"Quem é este que até os ventos e o mar lhe obedecem?\" Seguir a Jesus nos leva do medo da tempestade ao temor reverente diante dele. Esse é o Cristo que nós adoramos: Senhor, Criador e Juiz. Hoje, reserve alguns minutos para agradecer pelas tempestades que ele já acalmou em sua vida. Amanhã, no culto, chegue com reverência e expectativa, lembrando que o Senhor do mar e dos ventos está presente entre o seu povo reunido.", "ip": "Orar para que o Espírito Santo abra as mentes dando entendimento da Palavra, promovendo libertação e salvação de vidas em nossos cultos.\nOrar para que Deus remova as barreiras que impedem o crescimento espiritual dos membros da Igreja.", "ig": "Rute Lacerda e Família (Diaconia)", "ci": "E.M. Sebastião Laviola e pela 4ª secretária da Convenção Batista Brasileira, Ana Caroline Martins."}], "et":'O que é uma igreja?',"er":'',"ea":'Baseado no livro “Igreja é essencial”, de Jonathan Leeman. Editora Fiel.',"ex":"Se alguém lhe perguntasse \"o que é uma igreja?\", o que você responderia? Muitos apontariam para um prédio. Outros falariam de um clube de pessoas que compartilham a mesma fé, ou de um evento semanal com música e mensagem. Falamos em \"ir à igreja\", \"entrar numa igreja\" ou \"gostar da igreja\", como se ela fosse um lugar, uma associação ou um espetáculo.\n\nQuando pensamos assim, é fácil dedicar a ela uma ou duas horas por semana e esquecê-la no resto do tempo. A Bíblia, porém, apresenta uma realidade muito maior. A Escritura usa muitas imagens para descrever uma só realidade.\n\nA igreja é:\n\n* Família e a casa de Deus (1Tm 3.15) - Somos irmãos.\n* Corpo de Cristo (1Co 12.27) - Dependemos uns dos outros.\n* Templo do Espírito Santo (1Co 3.16) - Deus habita entre nós.\n* Coluna e o baluarte da verdade (1Tm 3.15) - Defendemos o evangelho.\n* Noiva de Cristo (Ef 5.25-27) - Somos amados por Cristo.\n* Rebanho do Senhor (1Pe 5.2) - Somos cuidados e conduzidos por Cristo.\n\nTodas essas figuras apontam para uma igreja que pertence a Cristo. Paulo ensina que Cristo amou a igreja e se entregou por ela, \"para que a santificasse\" (Ef 5.25-27). A igreja existe porque Jesus deu seu corpo na cruz, e é por isso que ela é dele. Em Cristo, ela é santa e sem mácula. Na prática, é formada por pessoas que ainda lutam contra o pecado e falham umas com as outras.\n\nTodos pertencem a Cristo e, por isso, pertencem uns aos outros (Rm 12.4-5). Não há lugar para preferência pelos ricos ou importantes (Tg 2.1-7), pois todos estão ali somente pela graça, mediante a fé. Isso significa que a igreja não é feita de pessoas perfeitas, mas de pecadores perdoados, reunidos ao redor do mesmo Salvador.\n\nCom base nisso, podemos guardar uma definição simples:\n\n* A igreja é um grupo de cristãos, isto é, pessoas que se arrependeram e creram no evangelho, que se reúne como uma embaixada terrena do reino celestial de Cristo. Uma embaixada representa um país em território estrangeiro (2Co 5.20; Fp 3.20).\n\nAssim, a igreja reunida existe para: 1) Proclamar as boas-novas e os mandamentos de Cristo, o Rei. 2) Afirmar uns aos outros como cidadãos do reino, por meio das ordenanças: o batismo e a Ceia do Senhor. 3) Mostrar ao mundo o amor e a santidade de Deus, por meio de um povo unido, ainda que diverso. 4) Alcançar todas as nações, seguindo o ensino e o exemplo dos presbíteros que Deus levanta para pastoreá-la.\n\nPerceba que a igreja, nessa definição, não é um prédio nem uma programação, mas um povo. Onde cristãos se reúnem sob o senhorio de Cristo, para ouvir sua Palavra e viver sua vontade, ali a igreja se torna visível. Por isso, a igreja não termina quando o culto acaba, mas continua nas casas, no trabalho e nas relações diárias dos que pertencem ao Senhor. É por isso que a igreja é o lugar onde o céu começa a descer à terra. Nenhuma nação trará o céu à terra, mas a igreja local é o posto avançado onde o Rei estabelece o seu reino.\n\n* Nela, o reino dos céus está próximo (Mt 4.17);\n* a vontade de Deus é feita na terra como no céu (Mt 6.10);\n* o que é ligado ou desligado na terra reflete o que é ligado ou desligado no céu (Mt 16.19; 18.18);\n* somos o templo de Deus, pedras vivas edificadas como casa espiritual (1Pe 2.5).\n\nE o sinal que identifica esse povo é o amor de Cristo. Jesus disse: \"Novo mandamento vos dou: que vos ameis uns aos outros; assim como eu vos amei, que também vos ameis uns aos outros. Nisto conhecerão todos que sois meus discípulos\" (Jo 13.34-35). Observe a medida: \"assim como eu vos amei\". Cristo nos amou com graça, sacrifício e paciência diante do pecado: \"Deus prova o seu próprio amor para conosco pelo fato de ter Cristo morrido por nós, sendo nós ainda pecadores\" (Rm 5.8).\n\nPortanto, a igreja é um grupo de pessoas que sabem que foram amadas por Cristo e começaram a amar umas às outras da mesma forma, com um amor que perdoa, tolera e persevera. Esse amor, visto em nossa vida em comum, é a prova diante do mundo de que o evangelho é verdadeiro. A igreja é muito mais do que parece ser. É ser a amada de Cristo, o corpo pelo qual ele se entregou. Ela é família, corpo, templo e embaixada, e por isso não podemos ser meros espectadores. Pertencer significa comprometer-se, servir, perdoar, cuidar e ser cuidado, vivendo como cidadãos do céu durante toda a semana, e não apenas no domingo.\n\nQue cada um de nós descubra, com gratidão, o seu lugar nesse corpo. Redescobrir isso transforma o modo como nos reunimos: não por obrigação ou conveniência, mas porque pertencemos a Deus e uns aos outros. Que o Senhor nos ajude a amar a igreja como ele a ama, a amar uns aos outros como ele nos amou e a viver nela com alegria, humildade e perseverança."},{
+id:'2026-11-08',date:'2026-11-08',status:'pub',
+capa:'Odeie o mal | apegai-vos ao bem | Romanos 12.9\nNão devolva o mal | fazei o que é certo | Romanos 12.17-20\nNão se deixe vencer pelo mal | vence o mal com o bem | Romanos 12.21\nNão faça o mal | pratique o bem | Romanos 13.3-4',
+pt:'Convivência cristã em tempos de polarização',pr:'Romanos 12.9-13.3',pa:'Pr. Áquila Serra Cabral',
+px:`Como já mencionei em outra ocasião, muitos estão alarmados com o que tem acontecido no cenário político nacional e mundial. Precisamos nos lembrar de que Deus está em seu trono e governa soberanamente. Entretanto, também precisamos considerar como devemos cuidar da convivência com o próximo em tempos de tanta polarização. Por isso, algumas instruções importantes.
+
+## 1. Odeie o mal (Romanos 12.9)
+
+O amor verdadeiro só se estabelece quando odiamos o mal, onde quer que ele se manifeste. Somos ensinados pela Palavra a reprovar aquilo que Deus reprova. Tenho percebido crentes que deixaram o amor de lado por causa de uma defesa apaixonada de questões políticas. Passamos a odiar irmãos para amar políticos, muitos deles ímpios.
+
+Todo cristão é chamado a defender sua fé, não seu partido. Nossa posição sobre qualquer assunto, inclusive a política, deve nascer das Escrituras. Não reprovamos uma prática pecaminosa porque determinado partido a condena, mas porque a Palavra de Deus assim nos ensina. Não pense em política como você pensa em futebol. Partido político não é seu time do coração, e o candidato em quem você votou não é seu ídolo. Abandone essa idolatria. Defenda a justiça, não os interesses de um gueto ideológico.
+
+## 2. Não devolva o mal (Romanos 12.17-20)
+
+Tenho visto crescer um espírito de vingança e revanchismo na sociedade, que também tem alcançado a igreja. Não creio que devemos cancelar comerciantes de nossa cidade por causa de sua orientação política. Isso se aproxima de uma atitude de vingança, contrária à instrução bíblica: “A ninguém devolvei mal por mal”.
+
+Além disso, essa postura dificulta a convivência pacífica e fecha portas para a proclamação do evangelho. Paulo nos ensina: “Se possível, no que depender de vós, vivei em paz com todos os homens” (Rm 12.18).
+
+Isso não significa paz a qualquer preço. Podemos e devemos evitar produtos e serviços de instituições que patrocinam diretamente práticas contrárias à Palavra de Deus. Entretanto, não devemos transformar nossas escolhas em instrumentos de vingança contra pessoas. O trabalho é uma dádiva de Deus, e muitos funcionários dependem desses estabelecimentos para sustentar suas famílias. Não fomos chamados para tirar o pão da mesa dos outros, mas para fazer o bem, inclusive aos nossos inimigos.
+
+## 3. Não se deixe vencer pelo mal (Romanos 12.21)
+
+Conviver pacificamente com as pessoas não significa aprovar seus pecados, muito menos imitá-las. Por isso, precisamos ter cuidado com nossas amizades. Já falei muitas vezes que nossos melhores amigos devem ser filhos de Deus. Devemos cultivar amizades verdadeiras no meio da igreja. Daniel enfrentou a Babilônia tendo ao seu lado três amigos que compartilhavam sua fé.
+
+Teremos relacionamentos com pessoas que não professam nossa fé, mas existem limites para essas relações. A Palavra nos adverte: “Não participes dos pecados dos outros; conserva-te puro” (1Tm 5.22). Não podemos esquecer que as más companhias corrompem os bons costumes (1Co 15.33).
+
+Não permita que amizades ou grupos políticos o façam abandonar convicções bíblicas. Você nasceu de novo e pertence ao povo que tem o céu como pátria (Fp 3.20). Quando sua cidadania terrena ameaçar diretamente sua cidadania celestial, obedeça a Deus, não aos homens.
+
+## 4. Não pratique o mal (Romanos 13.1-3)
+
+Paulo ensina que toda autoridade é instituída por Deus. Isso não significa aprovar tudo o que os governantes fazem, mas reconhecer que eles também prestarão contas ao Senhor. Nossa responsabilidade é agir corretamente, sem praticar o mal, fazendo aquilo que agrada a Deus. Ainda que venhamos a sofrer injustamente, não devemos sofrer por causa de nossas próprias práticas pecaminosas (1Pe 4.15-16).
+
+Finalmente, procure seguir estas orientações:
+
+**Julgue e aja corretamente.** Se perceber que um irmão defende posições contrárias à fé cristã, procure conversar pessoalmente com ele. Faça isso em amor, buscando compreender o que realmente pensa. Se necessário, exorte-o biblicamente, não politicamente.
+
+**Pare de afrontar as pessoas.** Se necessário, confronte sem afrontar. Arrependa-se de qualquer arrogância ideológica ou intelectual. O cristão não foi chamado para humilhar pessoas com palavras. Temos familiares, parentes e vizinhos para amar e com quem devemos viver em paz. Jesus nos ensinou a amar até mesmo nossos inimigos (Mt 5.43-48).
+
+**Seja um cristão com a Bíblia na mente e no coração.** Você não precisa de um partido político para lhe dizer o que é certo ou errado. Tem a Palavra de Deus para isso. Não compre pacotes ideológicos, sejam de que lado forem. Posicione-se firmemente como servo do Senhor, não porque uma cartilha partidária lhe disse algo, mas porque você conhece aquilo que seu Deus ensina.
+
+Lembre-se que fomos chamados para vencer o mal com o bem, buscando a paz e insistindo nela. Que nossas palavras e atitudes revelem a quem pertencemos. Nossa esperança não está nos governos deste mundo, mas em Cristo, a quem devemos reverenciar como Senhor em nosso coração, respondendo a todos com mansidão e temor (1Pe 3.15).`,
+av:`## Aviso de recadastramento de membresia
+Iniciamos o recadastramento de toda a nossa membresia, que se estenderá até o dia 20 de dezembro. Conforme nosso Estatuto, esse procedimento pode ser realizado a cada dois anos. A falta de recadastramento implicará a exclusão do nome do rol de membros da igreja. Por isso, pedimos a atenção e a responsabilidade de todos.
+
+O recadastramento será realizado exclusivamente nos dias de culto ou durante a Escola Bíblica Dominical. Não serão enviados formulários por WhatsApp ou por outros meios virtuais. O formulário deverá ser preenchido manualmente e entregue a um responsável na saída. No mesmo momento, cada membro deverá tirar uma foto segurando o formulário, para fins de identificação. Essa etapa é obrigatória para todos. Cada membro deverá realizar seu próprio recadastramento. A única exceção será para idosos e pessoas acamadas.
+
+## Novembro é o mês da educação teológica
+Durante o mês de novembro estaremos orando pelos Pastores, Vocacionados e a Liderança da Igreja.
+
+## Relatório das obras desta semana
+Nesta semana, foram retiradas todas as janelas do templo para passarem por uma reforma. Também foram realizados os encanamentos do novo batistério e iniciada a confecção da tampa que permitirá mantê-lo oculto sob o púlpito quando não estiver em uso.
+
+Agradecemos a Deus por mais uma semana de avanços na obra e a todos os irmãos que têm contribuído com orações, ofertas e dedicação. Seguimos confiando que o Senhor continuará conduzindo cada etapa até a conclusão desse projeto.
+
+## Instrução importante sobre as contribuições
+No momento das ofertas, utilize o QR Code dos adesivos colados nos bancos somente se sua oferta for destinada às obras da igreja. Para dízimos ou outras ofertas, utilize os QR Code ou a chave PIX impressos no boletim ou nos envelopes.`,
+ag:`# Domingo, 9h45
+08/11 | Efésios 5.25-3 | Mordomos: autoridade, sacrifício e responsabilidade
+15/11 | Efésios 5.25-33 | Um lar que anuncia o reino: Casamento como testemunho de Cristo e a Igreja
+22/11 | Hebreus 12.28-29 | A importância do cultuar biblicamente
+29/11 | | Uma igreja que avança no reino de Deus
+# Domingo, 19h · Exposição de Mateus
+08/11 | Mateus 7.24-27 | Os dois fundamentos
+15/11 | Mateus 8.1-17 | O poder do toque e da ordem do Rei
+22/11 | Mateus 8.18-22 | O custo do discipulado
+29/11 | Mateus 8.23-37 | O poder o Rei sobre a tempestade
+# Quarta, 19h30 · Exposição de 1 Samuel
+11/11 | 1 Samuel 26.1-25 | Pecado que deforma a graça que transforma
+18/11 | 1 Samuel 27.1-12 | Refúgio no lugar errado
+25/11 | | Palavra para as Mensageiras do Rei`,
+lt:'O castelo de areia de Darwin',la:'Gordon Wilson · Editora Trinitas · 312 páginas',
+lx:`Diante das alegações de que a "ciência provou" o evolucionismo, muitos cristãos ficam amedrontados. Alguns ignoram a ciência, crendo que nada pode fazer senão abalar a fé cristã; outros tentam acomodar realidades espirituais adotando a escandalosa tese de que Deus usou processos evolutivos para criar o universo. Assim, a fé na historicidade de Gênesis é abalada, e a narrativa bíblica é tratada como um mito, deixando muitos cristãos confusos diante de "argumentos" sobre a origem da vida.
+
+Aparentemente, hoje o darwinismo é um dado incontestável sobre séculos de ignorância fundamentalista. Mas e se essa suposta fortaleza for, na verdade, um frágil castelo de areia? Nesta obra indispensável a líderes e professores, além de clara e acessível a pais e educadores, Gordon Wilson demonstra o caráter espiritualmente morto das teses modernas.
+
+Acima de tudo, o autor mostra por que o criacionismo bíblico é inegociável: Gênesis é história literal, e isso não é uma questão secundária, mas o próprio alicerce para a doutrina da queda de Adão, para a lógica do evangelho e a obra redentora de Cristo.`,
+dv:[
+{t:'O amor verdadeiro rejeita o mal',r:'Romanos 12.9',x:'O amor cristão não é fingir que tudo está bem, mas permanecer fiel àquilo que Deus considera bom. Não podemos permitir que preferências políticas ou ideológicas ocupem o lugar do amor pelos irmãos. Nossa fidelidade pertence ao Senhor, não a partidos ou líderes humanos. Examine seu coração: você tem defendido mais suas convicções políticas do que os princípios da Palavra de Deus?',o:'Orar pelo crescimento espiritual dos membros através da Palavra e da Oração.\nOrar para que o Senhor nos faça cristãos genuínos que frutifiquem por meio de uma vida de santificação.\nVictor Hugo e Família (Secretário)\nE.E. Temistocles Eutropio e pelo 3º Vice-Presidente da Convenção Batista Mineira, Pr. Tarcísio Farias Guimarães.'},
+{t:'Não retribua o mal com o mal',r:'Romanos 12.17',x:'Em uma sociedade marcada por ofensas e vinganças, o cristão é chamado a agir de maneira diferente. Não precisamos humilhar, perseguir ou prejudicar quem pensa diferente de nós. Nossa resposta deve revelar o caráter de Cristo. Retribuir uma ofensa apenas alimenta o conflito. Hoje, diante de uma provocação, escolha responder com bondade, domínio próprio e respeito.',o:'Orar pela obra de ampliação do Templo. Livramento e proteção para os que estão trabalhando.\nOrar pela fidelidade dos membros na dedicação de dízimos e ofertas.\nPr. Áquila Serra Cabral\nE.E. João Alves Bittencourt Sobrinho e pela Secretária de Saúde, Luiza Agostini de Andrade.'},
+{t:'Promova a paz com todos',r:'Romanos 12.18',x:'Viver em paz não significa concordar com tudo, mas tratar as pessoas com respeito, mesmo quando existem diferenças. O cristão não deve transformar divergências em motivos para romper relacionamentos ou alimentar inimizades. Deus nos chama a fazer nossa parte para preservar a paz. Antes de publicar uma crítica ou iniciar uma discussão, pergunte: minhas palavras contribuirão para a paz ou aumentarão a divisão?',o:'Orar para que busquemos profundidade na vida cristã através da Palavra e da oração.\nOrar por transformação do nosso coração e caráter, para que possamos exaltar e glorificar ao Senhor.\nPr. Silvano Serra Cabral\nE.E. Coronel Francisco Gomes Campos e pelo Diretor do Demsur, Patrici Coelho Pedrosa.'},
+{t:'Vença o mal com o bem',r:'Romanos 12.21',x:'O mal não deve determinar nosso comportamento. Quando somos provocados, podemos sentir vontade de responder na mesma medida, mas a Palavra nos ensina outro caminho: vencer o mal praticando o bem. Isso exige confiança em Deus e disposição para agir de maneira diferente da sociedade. Não permita que a maldade dos outros transforme seu coração. Escolha demonstrar a bondade de Cristo, mesmo diante de quem não concorda com você.',o:'Orar pelo fortalecimento da Liderança da Igreja: Pr. Áquila, Pastores Auxiliares e demais Líderes, pedindo sabedoria, discernimento e graça no exercício ministerial.\nOrar para que o temor do Senhor seja restaurado nos corações e haja mudança de comportamento em nosso viver.\nPr. Emerson Chaves (Dir. Estatutária)\nColégio Batista Mineiro, Unidade BH Castelo II, e pelo 1º Secretário da Convenção Batista Mineira, Pr. Ismael Inácio de Arêdes.'},
+{t:'Não negocie sua fidelidade a Deus',r:'Filipenses 3.20',x:'Nossa identidade mais importante não está em partidos, ideologias ou governos, mas em Cristo. Nossa cidadania celestial deve orientar nossas escolhas e relacionamentos. Não podemos abandonar os princípios bíblicos para agradar amigos, grupos ou líderes humanos. Pertencer a Jesus significa permanecer fiel à sua Palavra, mesmo quando isso exige renúncia. Hoje, examine suas influências: elas estão fortalecendo ou enfraquecendo sua fidelidade ao Senhor?',o:'Orar para que cada membro tenha um relacionamento mais profundo com Deus através da oração, estudo da Palavra e prática da comunhão cristã.\nOrar pedindo a Deus que os frutos gerados através do Discipulado sejam multiplicados.\nLauredino e Família (Diaconato)\nE.E. João Teixeira Siqueira e pelo Diretor da Fundarte, Sandro Areal Carrizo.'},
+{t:'Mansidão: a marca de quem pertence a Cristo',r:'Tito 3.2',x:'O cristão não precisa gritar para defender a verdade. A firmeza bíblica deve caminhar junto com a mansidão. Palavras agressivas, humilhações e discussões inúteis não refletem o caráter de Cristo. Podemos discordar sem desprezar as pessoas. Nossa maneira de conversar também é um testemunho do evangelho. Antes de falar, lembre-se: o próximo não é um inimigo a ser derrotado, mas alguém a quem devemos tratar com dignidade e amor.',o:'Orar pelos Irmãos da Classe de Novos Membros que serão recepcionados pela Igreja.\nOrar pela salvação de visitantes e assistentes aos cultos da nossa Igreja, através da proclamação da Palavra.\nPaloma Abreu (Dir. Estatutária)\nCesec Governador Bias Fortes e pela Vereadora Ivonete Lacerda.'}
+]}]};
+
+const cap=x=>x?x[0].toUpperCase()+x.slice(1):x;
+const toBoxes=d=>{if(d.bx)return;const b=[];if((d.ip||'').trim())b.push({h:'Oração pela igreja',l:d.ip});if((d.ig||'').trim())b.push({h:'Igreja',l:d.ig});
+  String(d.ci||'').split('\n').map(x=>x.trim()).filter(Boolean).forEach(c=>{const m=c.match(/^(.*?),?\s+e\s+pel[oa]s?\s+(.*)$/);if(m){b.push({h:'Escola',l:m[1].trim()});b.push({h:'Autoridade',l:cap(m[2].trim())})}else b.push({h:'Cidade',l:c})});
+  d.bx=b;delete d.ip;delete d.ig;delete d.ci};
+const norm=st=>{(st.eds||[]).forEach(e=>(e.dv||[]).forEach(d=>{if(d.o!==undefined&&d.ip===undefined){const L=String(d.o||'').split('\n').map(x=>x.trim()).filter(Boolean);d.ip=L.slice(0,2).join('\n');d.ig=L[2]||'';d.ci=L.slice(3).join('\n');d.pl=d.pl||''}delete d.o;toBoxes(d)}));return st};
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.eds)S=JSON.parse(JSON.stringify(SEED));
+norm(S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(S.v!==2){SEED.eds.forEach(se=>{const k=S.eds.findIndex(x=>x.id===se.id);const c=JSON.parse(JSON.stringify(se));if(k<0)S.eds.push(c);else if(!S.eds[k].pt||se.id==='2026-11-08')S.eds[k]=Object.assign(c,{avImg:S.eds[k].avImg||{}})});S.fixed=JSON.parse(JSON.stringify(SEED.fixed));S.v=2;norm(S);save()}
+let viewId=null,editId=null,dayIdx=null,query='',fakeToday='',keepDay=false;
+const todayISO=()=>fakeToday||iso(new Date());
+const todayIdx=e=>{const t=todayISO();let k=-1;(e.dv||[]).forEach((d,i)=>{if(iso(addDays(e.date,i+1))===t)k=i});return k};
+const app=document.getElementById('app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<u>$1</u>').replace(/(?<!_)_(?!_)(.+?)(?<!_)_(?!_)/g,'<em>$1</em>');
+const rich=s=>String(s||'').split(/\n\s*\n|\n(?=## )/).map(b=>b.trim()).filter(Boolean).map(b=>{if(b.startsWith('## ')){const k=b.indexOf('\n');return k<0?`<h3>${fmt(b.slice(3))}</h3>`:`<h3>${fmt(b.slice(3,k))}</h3>`+rich(b.slice(k+1))}if(b.split('\n').every(l=>/^[*-] /.test(l.trim())))return `<ul class="bul">${b.split('\n').map(l=>`<li>${fmt(l.trim().slice(2))}</li>`).join('')}</ul>`;return `<p>${fmt(b).replace(/\n/g,'<br>')}</p>`}).join('');
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIA=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const longDate=s=>{const d=pd(s);return `${d.getDate()} de ${MES[d.getMonth()]} de ${d.getFullYear()}`};
+const addDays=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return d};
+const pubs=()=>S.eds.filter(e=>e.status==='pub').sort((a,b)=>b.date.localeCompare(a.date));
+const current=()=>S.eds.find(e=>e.id===viewId)||pubs()[0];
+const agenda=e=>{const g=[];String(e.ag||'').split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('#'))g.push({h:l.replace(/^#+\s*/,''),i:[]});else{if(!g.length)g.push({h:'Pregações',i:[]});const[d,r,t]=l.split('|').map(x=>(x||'').trim());g[g.length-1].i.push({d,r,t})}});return g};
+const lines=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+
+const PAL=[['#152735','#d1ab70'],['#1f3a50','#e7e7e7'],['#2b4a63','#d1ab70'],['#152735','#8fa3b5'],['#3a5670','#e7d3ad']];
+const defBg=k=>{const[c1,c2]=PAL[k%PAL.length];const r=[];for(let i=0;i<7;i++){const x=40+i*130,w=90+(i*37)%50;r.push(`<path d="M${x} 600V${300-(i%3)*40}a${w/2} ${w/2} 0 0 1 ${w} 0V600z" fill="#fff" fill-opacity="${.08+(i%3)*.05}"/>`)}const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="l" cx=".75" cy=".15" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="1000" height="600" fill="url(#g)"/><rect width="1000" height="600" fill="url(#l)"/>${r.join('')}</svg>`;return `url('data:image/svg+xml,${encodeURIComponent(svg)}')`};
+const bgFor=(e,t,k)=>{const u=e.avImg&&e.avImg[t];return u&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u)?`url('${u}')`:defBg(k)};
+function coverHTML(e){
+  const av=avList(e.av);
+  return `<section class="cover"><div class="wrap"><div class="date"><span>${esc(DIA[pd(e.date).getDay()])}</span>${esc(longDate(e.date))}<div class="rule"></div><span>${e.id===pubs()[0]?.id?'Boletim desta semana':'Boletim de uma semana anterior'}</span><img class="vmark" src="data:image/png;base64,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" alt=""></div>
+  <div class="car" aria-roledescription="carrossel" aria-label="Fique atento"><div class="carh"><b>Fique atento</b><span id="carn">1 de ${av.length}</span></div>
+  <div class="slides" id="slides" tabindex="0">${av.map((a,k)=>`<div class="slide" aria-label="Aviso ${k+1} de ${av.length}" style="background-image:${bgFor(e,a.t,k)}"><div class="glass"><h2>${esc(a.t)}</h2><div class="prose">${rich(a.b)}</div></div></div>`).join('')}</div>
+  <div class="carc"><button class="cbtn" data-car="-1" aria-label="Aviso anterior">‹</button><div class="dots">${av.map((a,k)=>`<button class="dot" data-dot="${k}" aria-label="Ir para o aviso ${k+1}"></button>`).join('')}</div><button class="cbtn" data-car="1" aria-label="Próximo aviso">›</button></div></div></div></section>`;
+}
+const avList=s=>String(s||'').split(/\n(?=## )/).map(x=>x.trim()).filter(Boolean).map(b=>{const m=b.match(/^## (.*)\n?([\s\S]*)$/);return m?{t:m[1],b:m[2]}:{t:'Aviso',b}});
+const avisos=s=>String(s||'').split(/\n(?=## )/).map(x=>x.trim()).filter(Boolean).map(b=>{const m=b.match(/^## (.*)\n?([\s\S]*)$/);return `<div class="notice">${m?`<h4>${esc(m[1])}</h4>${rich(m[2])}`:rich(b)}</div>`}).join('');
+function vBoletim(){
+  const e=current();if(!e)return `<main><div class="wrap"><h2>Nenhum boletim publicado ainda.</h2></div></main>`;
+  return coverHTML(e)+`<main><div class="wrap grid"><article class="sec"><div class="eyebrow">Pastoral</div><h2>${esc(e.pt)}</h2><p class="meta">${esc(e.pr)}${e.pa?' · '+esc(e.pa):''}</p><div class="prose">${rich(e.px)}</div></article>
+  <aside>
+  <div class="card"><h3>${todayIdx(e)>=0?'Devocional de hoje':'Devocional da semana'}</h3><p>${(()=>{const k=Math.max(0,todayIdx(e));const t=addDays(e.date,k+1);return `<b>${WD[t.getDay()]}:</b> ${esc(e.dv?.[k]?.t||('Leitura: '+(e.dv?.[k]?.r||'')))}`})()}</p><a class="btn solid" href="#devocional">Abrir o culto doméstico</a></div>
+  ${e.lt?`<div class="card"><div class="eyebrow">Indicação de leitura</div><h3>${esc(e.lt)}</h3><p class="meta" style="margin:0 0 10px">${esc(e.la)}</p><div class="prose">${rich(e.lx)}</div></div>`:''}</aside></div></main>`;
+}
+const WD=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'];
+const ddmm=t=>`${String(t.getDate()).padStart(2,'0')}/${String(t.getMonth()+1).padStart(2,'0')}/${t.getFullYear()}`;
+const dayStrip=e=>`<div class="strip" role="group" aria-label="Dias da semana">${e.dv.map((x,i)=>{const t=addDays(e.date,i+1);return `<button data-day="${i}" aria-pressed="${i===dayIdx}"><b>${String(t.getDate()).padStart(2,'0')}</b><span>${WD[t.getDay()]}</span></button>`}).join('')}</div>`;
+const plist=(h,s)=>lines(s).length?`<h4>${h}</h4><ul class="pray">${lines(s).map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:'';
+function vDevocional(){
+  const e=current();if(!e)return '';
+  const today=iso(new Date());
+  if(dayIdx===null)dayIdx=Math.max(0,todayIdx(e));
+  const d=e.dv[dayIdx]||{};const dt=addDays(e.date,dayIdx+1);const n=e.dv.length;
+  return `<main><div class="dayhead" style="background-image:linear-gradient(90deg,rgba(21,39,53,.75),rgba(21,39,53,.25)),${defBg(0)}"><div class="wrap"><span>Culto doméstico</span><h1>${WD[dt.getDay()]}, ${ddmm(dt)}</h1></div></div><div class="wrap">
+  ${dayStrip(e)}
+  <article class="dev">${d.pl?`<div class="plan"><b>Leitura bíblica:</b> ${esc(d.pl)}</div>`:''}
+  <div class="eyebrow" style="margin-top:8px">Devocional</div>${d.t?`<h2 style="font-size:clamp(32px,4.2vw,48px)">${esc(d.t)}</h2>`:''}<div class="ref">Leitura bíblica: ${esc(d.r)}</div><div class="txt prose">${rich(d.x)}</div>
+  <div class="card pr" style="margin-top:26px"><h3>Oração de bênção</h3>${(d.bx||[]).map(x=>plist(esc(x.h||''),x.l)).join('')}</div>
+  <div class="nav2">${dayIdx>0?`<button class="btn" data-day="${dayIdx-1}">‹ Dia anterior</button>`:'<span></span>'}${dayIdx<n-1?`<button class="btn solid" data-day="${dayIdx+1}">Próximo dia ›</button>`:''}</div></article></div>
+  <button class="fab" id="fab" aria-expanded="false" aria-controls="sheet"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2"/></svg>Dias</button>
+  <div class="sheet" id="sheet" hidden><div class="wrap"><div class="sheeth"><b>Escolha o dia</b><button class="btn" id="shx">Fechar</button></div>${dayStrip(e)}</div></div></main>`;
+}
+function vEbd(){
+  const e=current();if(!e)return '';
+  const has=(e.ex||'').trim();
+  return `<main><div class="wrap grid"><article class="sec"><div class="eyebrow">Escola Bíblica Dominical · ${esc(longDate(e.date))}</div>${has?`<h2>${esc(e.et)}</h2><p class="meta">${[e.er,e.ea].filter(Boolean).map(esc).join(' · ')}</p><div class="prose">${rich(e.ex)}</div>`:`<h2>Lição da EBD</h2><p class="meta">A lição desta semana ainda não foi publicada.</p>`}</article>
+  <aside><div class="card"><h3>EBD</h3><p>Domingos, às 08h30, antes da Celebração das 09h45.</p></div></aside></div></main>`;
+}
+function vAgenda(){
+  const e=current();if(!e)return '';
+  const dm=e.date.slice(8,10)+'/'+e.date.slice(5,7);
+  return `<main><div class="wrap"><div class="eyebrow">Agenda de pregações</div><h2 style="font-size:clamp(34px,4vw,48px);margin-bottom:22px">Pregações do mês</h2><div class="ag">${agenda(e).map(g=>`<div class="card"><h3>${esc(g.h)}</h3><ol>${g.i.map(i=>`<li class="${i.d===dm?'now':''}"><time>${esc(i.d)}</time><div>${esc(i.t)}${i.r?`<small>${esc(i.r)}</small>`:''}</div></li>`).join('')}</ol></div>`).join('')}</div>
+  <div class="card" style="margin-top:8px"><h3>Nossos cultos</h3>${linesHTML(S.fixed[0]?.l)}</div></div></main>`;
+}
+function linesHTML(s){return `<div class="lines">${lines(s).map(l=>{const ph=l.match(/\(\d{2}\)\s?[\d.\-]+/);let h=esc(l);if(ph){const n='55'+ph[0].replace(/\D/g,'');h=h.replace(esc(ph[0]),`<a href="https://wa.me/${n}">${esc(ph[0])}</a>`)}return `<div class="${l.endsWith(':')?'sub':''}">${h}</div>`}).join('')}</div>`}
+function vIgreja(){
+  return `<main><div class="wrap"><div class="eyebrow">Informações da igreja</div><h2 style="font-size:clamp(34px,4vw,48px);margin-bottom:22px">Cultos, pastores e contatos</h2><div class="fixed">${S.fixed.map(f=>`<div class="card"><h3>${esc(f.t)}</h3>${linesHTML(f.l)}</div>`).join('')}</div><p class="hint">Toque num telefone para abrir o WhatsApp.</p>
+  <div class="card"><h3>PIB online</h3><p><a href="https://www.youtube.com/@pibdemuriae">YouTube: youtube.com/@pibdemuriae</a></p><p><a href="https://www.instagram.com/pibdemuriae">Instagram: @pibdemuriae</a></p></div></div></main>`;
+}
+function vContribuir(){
+  return `<main><div class="wrap"><div class="eyebrow">Contribuições</div><h2 style="font-size:clamp(34px,4vw,48px);margin-bottom:22px">Dízimos e ofertas por PIX</h2><div class="pix">${S.pix.map((p,i)=>`<div class="card"><h3>${esc(p.t)}</h3><div class="key">${esc(p.k)}</div><p class="meta" style="margin:0 0 16px">${esc(p.d)}</p><button class="btn solid" data-copy="${i}">Copiar chave PIX</button><span class="copied" id="cp${i}" aria-live="polite"></span></div>`).join('')}</div>
+  <p class="hint">Os adesivos com QR code nos bancos são só para ofertas das obras.</p></div></main>`;
+}
+function hl(t,q){const i=t.toLowerCase().indexOf(q);if(i<0)return esc(t.slice(0,160))+(t.length>160?'…':'');const a=Math.max(0,i-70);return (a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length,i+q.length+110))+'…'}
+function vArquivo(){
+  const q=query.trim().toLowerCase();const out=[];
+  pubs().forEach(e=>{
+    const items=[{k:'Pastoral',t:e.pt,b:e.px.replace(/[#*]/g,''),day:null},...((e.ex||'').trim()?[{k:'Lição da EBD',t:e.et,b:(e.er||'')+' · '+e.ex.replace(/[#*]/g,''),day:null,go:'ebd'}]:[]),...(e.dv||[]).map((d,i)=>({k:'Devocional · '+DIA[addDays(e.date,i+1).getDay()],t:d.t||('Leitura: '+d.r),b:d.r+' · '+d.x,day:i}))];
+    items.forEach(it=>{if(!q||(it.t+' '+it.b).toLowerCase().includes(q))out.push({e,...it})});
+  });
+  return `<main><div class="wrap"><div class="eyebrow">Arquivo</div><h2 style="font-size:clamp(34px,4vw,48px)">Semanas anteriores</h2>
+  <form class="search" id="sf"><input id="q" type="search" placeholder="Buscar pastoral ou devocional (ex.: paz, Romanos)" value="${esc(query)}" aria-label="Buscar"><button class="btn solid">Buscar</button></form>
+  ${q?'':`<div class="card"><h3>Boletins publicados</h3>${pubs().map(e=>`<p><button class="btn" data-open="${esc(e.id)}">${esc(longDate(e.date))}</button></p>`).join('')}</div>`}
+  ${out.length?out.map(r=>`<div class="res"><button data-open="${esc(r.e.id)}" data-day="${r.day??''}" data-go="${r.go||(r.day===null?'boletim':'devocional')}"><span class="meta">${esc(longDate(r.e.date))} · ${esc(r.k)}</span><h3>${esc(r.t)}</h3><p>${hl(r.b,q)}</p></button></div>`).join(''):`<p>Nada encontrado para “${esc(query)}”.</p>`}
+  </div></main>`;
+}
+function vEditar(){
+  const all=[...S.eds].sort((a,b)=>b.date.localeCompare(a.date));
+  if(!editId||!S.eds.find(e=>e.id===editId))editId=all[0]?.id;
+  const e=S.eds.find(x=>x.id===editId);
+  const F=(id,lab,v,hint,big)=>`<div class="fld"><label for="${id}" id="l-${id}">${lab}</label>${/^rich/.test(big||'')?`<div class="tb" role="toolbar" aria-label="Formatação"><button type="button" data-fmt="b" data-for="${id}" title="Negrito (Ctrl+B)"><b>N</b></button><button type="button" data-fmt="i" data-for="${id}" title="Itálico (Ctrl+I)"><i>I</i></button><button type="button" data-fmt="u" data-for="${id}" title="Sublinhado (Ctrl+U)"><u>S</u></button><button type="button" data-fmt="h" data-for="${id}" title="Subtítulo">Subtítulo</button><button type="button" data-fmt="l" data-for="${id}" title="Lista">• Lista</button></div><div class="rte ${big==='richs'?'sm':''} prose" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="l-${id}" id="${id}" data-f="${id}" data-rte="1">${rich(v)||'<p><br></p>'}</div>`:big?`<textarea id="${id}" data-f="${id}" class="${big==='big'?'big':''}">${esc(v)}</textarea>`:`<input id="${id}" data-f="${id}" value="${esc(v)}">`}${hint?`<p class="hint">${hint}</p>`:''}</div>`;
+  return `<main><div class="wrap"><div class="eyebrow">Área da secretaria</div><h2 style="font-size:clamp(34px,4vw,48px)">Montar o boletim</h2><p class="proto">Protótipo: o que você edita aqui fica salvo só neste navegador. Na versão final, haverá login e tudo fica guardado on-line.</p>
+  <datalist id="bxt"><option value="Oração pela igreja"><option value="Igreja"><option value="Congregação"><option value="Escola"><option value="Autoridade"><option value="Missões"></datalist><div class="ed"><div class="list"><button class="btn solid" id="novo" style="width:100%;margin-bottom:14px">+ Novo boletim da semana</button>${all.map(x=>`<button data-ed="${esc(x.id)}" aria-pressed="${x.id===editId}">${esc(longDate(x.date))}<span class="pill ${x.status==='pub'?'pub':'dr'}">${x.status==='pub'?'Publicado':'Rascunho'}</span><small>${esc(x.pt||'Sem pastoral ainda')}</small></button>`).join('')}
+  <button class="btn" id="reset" style="width:100%;margin-top:10px">Restaurar exemplo</button>
+  <div class="card" style="margin-top:16px;padding:16px"><label for="fake" style="margin-top:0">Testar: e se hoje fosse…</label><input id="fake" type="date" value="${esc(fakeToday)}" style="width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg)"><p class="hint">Só para teste. Escolha um dia da semana do boletim e abra o Devocional.</p></div></div>
+  <div class="form">
+  <details open><summary>Data<small>muda toda semana</small></summary><div class="fb">${F('date','Data do domingo',e.date,'Formato ano-mês-dia, ex.: 2026-11-15')}<p class="hint">A capa mostra a data e os avisos em slides.</p></div></details>
+  <details open><summary>Pastoral<small>muda toda semana</small></summary><div class="fb"><div class="row2">${F('pt','Título',e.pt)}${F('pr','Texto bíblico',e.pr)}</div>${F('pa','Autor',e.pa)}${F('px','Texto da pastoral',e.px,'','rich')}</div></details>
+  <details><summary>Lição da EBD<small>muda toda semana</small></summary><div class="fb"><div class="row2">${F('et','Título da lição',e.et)}${F('er','Texto bíblico',e.er)}</div>${F('ea','Professor ou autor',e.ea)}${F('ex','Texto da lição',e.ex,'','rich')}</div></details>
+  <details><summary>Fique atento<small>avisos da semana</small></summary><div class="fb">${F('av','Avisos',e.av,'Cada aviso começa com um Subtítulo, que vira o título do slide.','rich')}<label>Imagem de fundo de cada slide</label><p class="hint">A imagem aparece translúcida atrás do texto. Sem imagem, o slide usa um fundo suave padrão.</p><div id="imgs">${avList(e.av).map((a,k)=>`<div class="imgrow"><span class="th" style="background-image:${bgFor(e,a.t,k)}"></span><b>${esc(a.t)}</b><input type="file" accept="image/*" data-img="${esc(a.t)}" aria-label="Escolher imagem para ${esc(a.t)}">${e.avImg&&e.avImg[a.t]?`<button class="btn" data-rmimg="${esc(a.t)}">Tirar imagem</button>`:''}</div>`).join('')}</div></div></details>
+  <details><summary>Culto doméstico<small>um por dia</small></summary><div class="fb">${(e.dv||[]).map((d,i)=>{const t=addDays(e.date,i+1);return `<div class="daybox"><h4>${DIA[t.getDay()]}, ${t.getDate()}/${t.getMonth()+1}</h4>${F('dv'+i+'pl','Leitura bíblica do dia (plano de leitura)',d.pl,'Ex.: Ezequiel 46-48 | 2 João | 3 João')}<div class="row2">${F('dv'+i+'t','Título do devocional',d.t)}${F('dv'+i+'r','Texto do devocional',d.r)}</div>${F('dv'+i+'x','Devocional',d.x,'','richs')}<label>Oração de bênção</label><p class="hint">Cada caixa tem um título (ex.: Igreja, Congregação, Escola, Autoridade) e um pedido por linha.</p>${(d.bx||[]).map((x,j)=>`<div class="bx"><div class="bxh"><input id="dv${i}b${j}h" data-f="dv${i}b${j}h" list="bxt" value="${esc(x.h)}" placeholder="Título da caixa" aria-label="Título da caixa ${j+1}"><button type="button" class="btn" data-rmbox="${i}:${j}" aria-label="Remover caixa">Remover</button></div><textarea id="dv${i}b${j}l" data-f="dv${i}b${j}l" aria-label="Pedidos da caixa ${j+1}">${esc(x.l)}</textarea></div>`).join('')}<button type="button" class="btn" data-addbox="${i}">+ Adicionar caixa</button></div>`}).join('')}</div></details>
+  <details><summary>Agenda de pregações<small>mensal, vem da semana anterior</small></summary><div class="fb">${F('ag','Pregações',e.ag,'Grupo começa com # . Cada linha: data | texto bíblico | título','big')}</div></details>
+  <details><summary>Indicação de leitura<small>mensal, vem da semana anterior</small></summary><div class="fb">${F('lt','Livro',e.lt)}${F('la','Autor, editora e páginas',e.la)}${F('lx','Resenha',e.lx,'','richs')}</div></details>
+  <details><summary>Informações fixas<small>valem para todas as semanas</small></summary><div class="fb">${S.fixed.map((f,i)=>F('fx'+i,f.t,f.l,'Linhas que terminam com “:” viram subtítulos.',true)).join('')}${S.pix.map((p,i)=>`<div class="row2">${F('pk'+i,'Chave PIX · '+p.t,p.k)}${F('pd'+i,'Detalhe',p.d)}</div>`).join('')}</div></details>
+  <div class="actions"><button class="btn" id="prev">Ver como a igreja verá</button><button class="btn solid" id="pub">${e.status==='pub'?'Publicado ✓ (despublicar)':'Publicar para a igreja'}</button><span class="status" id="st">Salvo automaticamente</span></div>
+  </div></div></div></main>`;
+}
+const V={ebd:vEbd,boletim:vBoletim,devocional:vDevocional,agenda:vAgenda,igreja:vIgreja,contribuir:vContribuir,arquivo:vArquivo};
+function render(){
+  const r=(location.hash||'#boletim').slice(1);const route=V[r]?r:'boletim';
+  document.querySelectorAll('#tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  app.innerHTML=`<div class="view">${V[route]()}</div>`;
+  carInit();
+}
+function go(r){if(location.hash==='#'+r)render();else location.hash=r;window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>{if(!keepDay)dayIdx=null;keepDay=false;render();window.scrollTo(0,0)});
+
+app.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.day!==undefined&&(b.closest('.strip')||b.closest('.nav2'))){dayIdx=+b.dataset.day;render();window.scrollTo(0,0);return}
+  if(b.id==='fab'){const sh=document.getElementById('sheet');sh.hidden=!sh.hidden;b.setAttribute('aria-expanded',!sh.hidden);return}
+  if(b.id==='shx'){document.getElementById('sheet').hidden=true;document.getElementById('fab').setAttribute('aria-expanded','false');return}
+  if(b.dataset.copy!==undefined){const k=S.pix[+b.dataset.copy].k;const m=document.getElementById('cp'+b.dataset.copy);Promise.resolve().then(()=>navigator.clipboard.writeText(k)).then(()=>m.textContent='Chave copiada',()=>m.textContent='Selecione a chave acima e copie');return}
+  if(b.dataset.open){viewId=b.dataset.open;dayIdx=b.dataset.day!==undefined&&b.dataset.day!==''?+b.dataset.day:null;keepDay=dayIdx!==null;go(b.dataset.go||'boletim');return}
+  if(b.dataset.fmt){const ta=document.getElementById(b.dataset.for);if(ta)applyFmt(ta,b.dataset.fmt);return}
+  if(b.dataset.addbox!==undefined||b.dataset.rmbox){const e=S.eds.find(x=>x.id===editId);let di,fj;if(b.dataset.rmbox){const[a1,a2]=b.dataset.rmbox.split(':').map(Number);di=a1;e.dv[di].bx.splice(a2,1)}else{di=+b.dataset.addbox;const d=e.dv[di];d.bx=d.bx||[];d.bx.push({h:'',l:''});fj=d.bx.length-1}save();const sy=scrollY;render();const dd=[...document.querySelectorAll('.form details')].find(x=>x.querySelector('.daybox'));if(dd)dd.open=true;scrollTo(0,sy);if(fj!==undefined){const inp=document.getElementById(`dv${di}b${fj}h`);if(inp)inp.focus()}return}
+  if(b.dataset.rmimg){const e=S.eds.find(x=>x.id===editId);if(e.avImg)delete e.avImg[b.dataset.rmimg];save();render();const d=document.querySelector('.form details:nth-of-type(4)');if(d)d.open=true;return}
+  if(b.dataset.ed){editId=b.dataset.ed;render();return}
+  if(b.id==='novo'){const base=[...S.eds].sort((a,c)=>c.date.localeCompare(a.date))[0];const tdy=pd(todayISO());tdy.setDate(tdy.getDate()-tdy.getDay());const nx=iso(addDays(base.date,7));const nd=iso(tdy)>nx?iso(tdy):nx;if(S.eds.find(x=>x.id===nd)){editId=nd;render();return}
+    const n={...JSON.parse(JSON.stringify(base)),id:nd,date:nd,status:'dr',capa:'',pt:'',pr:'',px:'',et:'',er:'',ea:'',ex:'',dv:base.dv.map(()=>({t:'',r:'',x:'',pl:'',bx:[{h:'Oração pela igreja',l:''},{h:'Igreja',l:''},{h:'Escola',l:''},{h:'Autoridade',l:''}]}))};S.eds.push(n);editId=nd;save();render();return}
+  if(b.id==='reset'){S=norm(JSON.parse(JSON.stringify(SEED)));editId=null;viewId=null;save();render();return}
+  if(b.id==='pub'){const e=S.eds.find(x=>x.id===editId);e.status=e.status==='pub'?'dr':'pub';save();render();return}
+  if(b.id==='prev'){viewId=editId;dayIdx=null;go('boletim');return}
+});
+app.addEventListener('submit',ev=>{ev.preventDefault();query=document.getElementById('q').value;render()});
+try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(er){}
+function serInline(n){
+  if(n.nodeType===3)return n.textContent.replace(/ /g,' ');
+  if(n.nodeType!==1)return '';
+  const t=n.tagName;if(t==='BR')return '\n';
+  let inner=[...n.childNodes].map(serInline).join('');
+  const st=n.style||{};
+  const wrap=(m,x)=>{const a=x.match(/^\s*/)[0],b=x.match(/\s*$/)[0],c=x.trim();return c?a+m+c+m+b:x};
+  const bold=t==='B'||t==='STRONG'||(/^(bold|[6-9]00)$/.test(st.fontWeight||'')&&t!=='H3');
+  const ital=t==='I'||t==='EM'||st.fontStyle==='italic';
+  const und=t==='U'||/underline/.test(st.textDecoration||'');
+  if(und)inner=wrap('__',inner);if(ital)inner=wrap('_',inner);if(bold)inner=wrap('**',inner);
+  return inner;
+}
+function serBlocks(root){
+  const out=[];let buf='';
+  const flush=()=>{if(buf.trim())out.push(buf.trim());buf=''};
+  root.childNodes.forEach(n=>{
+    if(n.nodeType===1&&/^(P|DIV|H[1-6]|UL|OL|BLOCKQUOTE|SECTION|ARTICLE)$/.test(n.tagName)){
+      flush();const t=n.tagName;
+      if(/^H[1-6]$/.test(t)){const x=serInline(n).replace(/\*\*/g,'').trim();if(x)out.push('## '+x)}
+      else if(t==='UL'||t==='OL'){const li=[...n.querySelectorAll(':scope>li')].map(l=>serInline(l).replace(/\n+/g,' ').trim()).filter(Boolean);if(li.length)out.push(li.map(x=>'* '+x).join('\n'))}
+      else if(t==='P'){const x=serInline(n).replace(/\n+$/,'').trim();if(x)out.push(x)}
+      else{const x=serBlocks(n);if(x)out.push(x)}
+    }else buf+=serInline(n);
+  });
+  flush();return out.join('\n\n');
+}
+function applyFmt(el,k){
+  el.focus();
+  if(k==='b')document.execCommand('bold');
+  else if(k==='i')document.execCommand('italic');
+  else if(k==='u')document.execCommand('underline');
+  else if(k==='l')document.execCommand('insertUnorderedList');
+  else if(k==='h'){const sel=getSelection();let n=sel.anchorNode;while(n&&n!==el&&!(n.nodeType===1&&/^(H3|P|DIV|LI)$/.test(n.tagName)))n=n.parentNode;document.execCommand('formatBlock',false,n&&n.tagName==='H3'?'p':'h3')}
+  el.dispatchEvent(new Event('input',{bubbles:true}));
+}
+app.addEventListener('mousedown',ev=>{if(ev.target.closest('.tb button'))ev.preventDefault()});
+app.addEventListener('paste',ev=>{const el=ev.target.closest&&ev.target.closest('.rte');if(!el)return;const h=ev.clipboardData&&ev.clipboardData.getData('text/html');if(h)return;const t=ev.clipboardData&&ev.clipboardData.getData('text/plain');if(t){ev.preventDefault();document.execCommand('insertHTML',false,rich(t))}});
+app.addEventListener('change',ev=>{
+  const t=ev.target.dataset.img;if(t===undefined||!ev.target.files[0])return;const e=S.eds.find(x=>x.id===editId);const f=ev.target.files[0];const st=document.getElementById('st');if(st)st.textContent='Preparando imagem…';
+  const img=new Image();const url=URL.createObjectURL(f);
+  img.onload=()=>{const m=1400,sc=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+    e.avImg=e.avImg||{};e.avImg[t]=c.toDataURL('image/jpeg',.72);let ok=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(er){ok=false}render();const s2=document.getElementById('st');if(s2)s2.textContent=ok?'Imagem salva':'Imagem aplicada, mas o navegador não tem espaço para guardá-la';const d=document.querySelector('.form details:nth-of-type(4)');if(d)d.open=true};
+  img.onerror=()=>{if(st)st.textContent='Não consegui abrir essa imagem'};img.src=url;
+});
+app.addEventListener('input',ev=>{
+  if(ev.target.id==='fake'){fakeToday=ev.target.value;dayIdx=null;return}
+  const tgt=ev.target.closest?ev.target.closest('[data-f]'):ev.target;const f=tgt&&tgt.dataset.f;if(!f)return;const e=S.eds.find(x=>x.id===editId);const v=tgt.dataset.rte?serBlocks(tgt):tgt.value;let m;
+  if(m=f.match(/^dv(\d)b(\d+)([hl])$/)){const bx=e.dv[+m[1]].bx[+m[2]];if(bx)bx[m[3]]=v}
+  else if(m=f.match(/^dv(\d)(t|r|x|pl)$/))e.dv[+m[1]][m[2]]=v;
+  else if(m=f.match(/^fx(\d)$/))S.fixed[+m[1]].l=v;
+  else if(m=f.match(/^p([kd])(\d)$/))S.pix[+m[2]][m[1]]=v;
+  else if(f==='date'){if(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(pd(v)))e.date=v;else return}
+  else e[f]=v;
+  save();const st=document.getElementById('st');if(st)st.textContent='Salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+});
+const fs=document.getElementById('fs');
+const setBig=on=>{document.documentElement.classList.toggle('big',on);fs.setAttribute('aria-pressed',on);fs.querySelector('span').textContent=on?'Letra normal':'Letra maior';try{localStorage.setItem('pib-letra',on?'1':'0')}catch(e){}};
+let big0=false;try{big0=localStorage.getItem('pib-letra')==='1'}catch(e){}
+setBig(big0);fs.addEventListener('click',()=>setBig(!document.documentElement.classList.contains('big')));
+let carT=null,carR=null;
+function carInit(){
+  clearInterval(carT);clearTimeout(carR);const sl=document.getElementById('slides');if(!sl)return;
+  const n=sl.children.length,cur=()=>Math.round(sl.scrollLeft/(sl.clientWidth+24));
+  const mark=()=>{const c=cur();document.querySelectorAll('.dot').forEach((d,k)=>d.setAttribute('aria-current',k===c));const t=document.getElementById('carn');if(t)t.textContent=`${c+1} de ${n}`};
+  const to=k=>{k=(k+n)%n;sl.children[k].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+  sl.addEventListener('scroll',mark,{passive:true});mark();
+  const play=()=>{clearInterval(carT);if(n>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches)carT=setInterval(()=>{if(document.getElementById('slides')===sl)to(cur()+1);else clearInterval(carT)},10000)};
+  const stop=()=>{clearInterval(carT);clearTimeout(carR);carR=setTimeout(()=>{if(document.getElementById('slides')===sl)play()},25000)};
+  document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>{stop();to(cur()+ +b.dataset.car)}));
+  document.querySelectorAll('[data-dot]').forEach(b=>b.addEventListener('click',()=>{stop();to(+b.dataset.dot)}));
+  sl.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight'){stop();to(cur()+1)}if(ev.key==='ArrowLeft'){stop();to(cur()-1)}});
+  ['pointerdown','wheel','touchstart'].forEach(t=>sl.addEventListener(t,stop,{passive:true}));
+  play();
+}
+render();
+}
+</script>
+</body>
+</html>
