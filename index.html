@@ -288,6 +288,13 @@ nav.tabs a[aria-current=page]{background:linear-gradient(135deg,#9C7A3C 0%,#F6E2
 .brand::before{content:"";position:absolute;left:0;top:10%;bottom:10%;width:1.5px;background:linear-gradient(180deg,#9C7A3C,#FFF3CF,#B8913F)}
 
 *{touch-action:manipulation}
+
+/* Capa: sem logo no meio, avisos ocupando a largura toda */
+.vmark,.wm{display:none!important}
+.cover .wrap{grid-template-columns:minmax(0,1fr)!important;gap:26px!important}
+.cover .date .rule{width:96px;margin:14px 0 10px}
+.slide{min-height:clamp(340px,32vw,420px)}
+.cover .wrap{padding-top:clamp(24px,4vw,44px)!important}
 </style>
 </head>
 <body>
