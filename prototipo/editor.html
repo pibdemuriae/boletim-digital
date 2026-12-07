@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Boletim PIB Muriaé</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,400;8..144,500;8..144,600;8..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -285,6 +285,8 @@ nav.tabs a[aria-current=page]{background:linear-gradient(135deg,#9C7A3C 0%,#F6E2
 .dot[aria-current=true]::after{background:linear-gradient(135deg,#9C7A3C 0%,#F6E2AE 22%,#C9A253 42%,#FFF3CF 58%,#B8913F 78%,#E9CF94 100%)}
 .brand{border-left:0;position:relative}
 .brand::before{content:"";position:absolute;left:0;top:10%;bottom:10%;width:1.5px;background:linear-gradient(180deg,#9C7A3C,#FFF3CF,#B8913F)}
+
+html,body,button,a{touch-action:manipulation}
 </style>
 </head>
 <body>
@@ -627,6 +629,7 @@ function carInit(){
 }
 render();
 }
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});let _lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lt<350&&!e.target.closest('input,textarea,[contenteditable]'))e.preventDefault();_lt=n},{passive:false});
 </script>
 </body>
 </html>
