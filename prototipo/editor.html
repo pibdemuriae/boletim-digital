@@ -629,7 +629,7 @@ function carInit(){
 }
 render();
 }
-document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});let _lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-_lt<350&&!e.target.closest('input,textarea,[contenteditable]'))e.preventDefault();_lt=n},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 </script>
 </body>
 </html>
